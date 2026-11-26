@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Agendamento - ETEC Antonio Furlan | Centro Paula Souza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ==================== TELA 1: LOGIN E CADASTRO INSTITUCIONAL ==================== -->
+  <section id="page-login" class="login-wrapper">
+    <div class="login-card">
+      <div class="login-top-bar"></div>
+      <div class="login-logo-layer">
+        <div class="cps-logo-login">
+          <img src="imgs/logoCPS.png" alt="logoCPS" class="logo-img-login" />
+        </div>
+        <p class="login-subtitle">Centro Estadual de Educação Tecnológica Paula Souza</p>
+      </div>
+
+      <div class="login-content">
+        <div class="login-form-container">
+          <div class="auth-mode-tabs">
+            <button type="button" class="auth-mode-btn active" id="tab-mode-login" onclick="switchAuthMode('login')">Entrar no Sistema</button>
+            <button type="button" class="auth-mode-btn" id="tab-mode-register" onclick="switchAuthMode('register')">Primeiro Acesso / Cadastro</button>
+          </div>
+
+          <span class="profile-label">PERFIL DE ACESSO INSTITUCIONAL</span>
+
+          <div class="profile-toggle">
+            <button type="button" class="toggle-btn active" data-profile="aluno">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              Aluno / Responsável
+            </button>
+            <button type="button" class="toggle-btn" data-profile="docente">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              Docente / Servidor
+            </button>
+          </div>
+
+          <div id="auth-feedback" class="auth-feedback hidden"></div>
+
+          <!-- FORMULÁRIO DE LOGIN -->
+          <form id="login-form">
+            <div class="form-group">
+              <label for="login-input">Login (RA, CPF ou E-mail)</label>
+              <div class="input-with-icon">
+                <svg class="input-icon-left" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="1.8">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <input type="text" id="login-input" placeholder="Ex: 24528 ou 000.000.000-00" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="senha-input">Senha</label>
+              <div class="input-with-icon">
+                <svg class="input-icon-left" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="1.8">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <input type="password" id="senha-input" placeholder="Digite sua senha" required />
+                <button type="button" id="toggle-password" class="input-icon-right" aria-label="Mostrar senha">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="1.8">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="login-options">
+              <label class="checkbox-label">
+                <input type="checkbox" id="remember-me" />
+                <span>Lembrar minha identificação neste dispositivo</span>
+              </label>
+              <a href="#" class="forgot-link" onclick="showAuthMessage('Conta padrão de teste: Login 24528 | Senha 123', 'info'); return false;">Esqueceu sua senha?</a>
+            </div>
+
+            <div class="login-submit-wrap">
+              <button type="submit" class="btn-primary-red btn-login">
+                <span>Entrar no Sistema Acadêmico</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
+          </form>
+
+          <!-- FORMULÁRIO DE CADASTRO -->
+          <form id="register-form" class="hidden">
+            <div class="form-group">
+              <label for="reg-name">Nome Completo</label>
+              <div class="input-with-icon">
+                <svg class="input-icon-left" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="1.8">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <input type="text" id="reg-name" placeholder="Ex: Gabriel Oliveira" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-login">RA (Matrícula) ou CPF</label>
+              <div class="input-with-icon">
+                <svg class="input-icon-left" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="1.8">
+                  <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                  <line x1="7" y1="9" x2="17" y2="9"></line>
+                  <line x1="7" y1="13" x2="13" y2="13"></line>
+                </svg>
+                <input type="text" id="reg-login" placeholder="Ex: 202410182" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-course">Turma / Setor</label>
+              <div class="input-with-icon">
+                <svg class="input-icon-left" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="1.8">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+                <input type="text" id="reg-course" placeholder="Ex: Turma 2º M-DS-A" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-password">Criar Senha</label>
+              <div class="input-with-icon">
+                <svg class="input-icon-left" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="1.8">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <input type="password" id="reg-password" placeholder="Mínimo 3 caracteres" minlength="3" required />
+              </div>
+            </div>
+
+            <div class="login-submit-wrap" style="margin-top: 20px;">
+              <button type="submit" class="btn-primary-red btn-login">
+                <span>Concluir Cadastro</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </button>
+            </div>
+          </form>
+
+          <div class="login-footer-meta">
+            <hr class="login-divider-sm" />
+            <p>Autenticação de Segurança E216 - Barueri &nbsp;·&nbsp; Termos de Uso &nbsp;·&nbsp; Privacidade (LGPD)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== APLICAÇÃO LOGADA (SHELL) ==================== -->
+  <div id="app-shell" class="hidden">
+    <div class="gov-top-bar">
+      <div class="container">
+        <span>Governo do Estado de São Paulo | Centro Paula Souza</span>
+      </div>
+    </div>
+
+    <header class="main-header">
+      <div class="header-inner">
+        <div class="header-left">
+          <a href="#" class="brand-link" onclick="navigateTo('inicio'); return false;">
+            <img src="imgs/logoCPS.png" alt="logoCPS" class="logo-img-header" />
+            <div class="brand-divider"></div>
+            <div class="brand-text">
+              <span>Etec Antonio Furlan</span>
+              <span>Barueri</span>
+            </div>
+          </a>
+
+          <nav class="main-nav">
+            <button type="button" class="nav-item active" data-nav="inicio" onclick="navigateTo('inicio')">Início</button>
+            <button type="button" class="nav-item" data-nav="novo-agendamento" onclick="navigateTo('novo-agendamento')">Novo Agendamento</button>
+            <button type="button" class="nav-item" data-nav="meus-atendimentos" onclick="navigateTo('meus-atendimentos')">Meus Atendimentos</button>
+            <button type="button" class="nav-item" data-nav="informacoes" onclick="navigateTo('informacoes')">Informações e Horários</button>
+            <button type="button" class="nav-item" data-nav="ajuda" onclick="navigateTo('ajuda')">Ajuda/FAQ</button>
+          </nav>
+        </div>
+
+        <div class="header-right">
+          <div class="header-sep"></div>
+          <button type="button" class="notif-btn" title="Notificações" onclick="navigateTo('meus-atendimentos', 'ativos')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A5568" stroke-width="1.8">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="notif-dot" id="header-notif-dot"></span>
+          </button>
+
+          <div class="user-profile-menu" onclick="logoutToLogin()" title="Clique para sair da conta">
+            <div class="user-info">
+              <strong id="header-user-name">Gabriel Oliveira</strong>
+              <span id="header-user-ra">Matrícula: 202410182</span>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4A5568" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== CONTEÚDO DAS PÁGINAS ==================== -->
+    <main class="main-content">
+
+      <!-- PÁGINA: INÍCIO (DASHBOARD) -->
+      <div id="view-inicio" class="page-view active">
+        <div class="container">
+          <div class="card student-welcome-card">
+            <div class="student-avatar" id="dashboard-avatar">GO</div>
+            <div class="student-details">
+              <div class="student-name-row">
+                <h2 id="dashboard-welcome-name">Olá, Gabriel Oliveira</h2>
+                <span class="badge-green"><span class="dot-green"></span> Matrícula ativa</span>
+              </div>
+              <p class="student-meta" id="dashboard-welcome-meta">Matrícula 202410182 &nbsp;•&nbsp; Turma 2º M-DS-A</p>
+            </div>
+          </div>
+
+          <!-- Card Agendamento Mais Próximo -->
+          <div class="card next-appointment-card" id="dashboard-next-card">
+            <div class="next-app-left">
+              <span class="eyebrow-red">AGENDAMENTO MAIS PRÓXIMO</span>
+              <h3 class="next-app-title" id="dashboard-next-title">Orientação Pedagógica · Profa. Carmem Lúcia Guimarães</h3>
+              <div class="next-app-pills">
+                <span class="info-pill" id="dashboard-next-date">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B20000" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                  <span id="dashboard-next-date-text">Sexta, 24/05/2024</span>
+                </span>
+                <span class="info-pill" id="dashboard-next-time">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B20000" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                  <span id="dashboard-next-time-text">10:30 às 11:00</span>
+                </span>
+              </div>
+            </div>
+            <div class="next-app-actions">
+              <button type="button" class="btn-outline-sm" onclick="navigateTo('novo-agendamento')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                Reagendar
+              </button>
+              <button type="button" class="btn-ghost-sm" onclick="openNextAppointmentReceipt()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                  <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+                Imprimir
+              </button>
+            </div>
+          </div>
+
+          <h2 class="section-heading-serif">Agendar atendimento presencial</h2>
+
+          <div class="dashboard-grid">
+            <div class="card service-card">
+              <div class="service-card-top">
+                <div class="service-icon-box">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B20000" stroke-width="1.8">
+                    <path d="M3 21h18"></path>
+                    <path d="M5 21V7l8-4v18"></path>
+                    <path d="M19 21V11l-6-4"></path>
+                    <path d="M9 9v.01"></path>
+                    <path d="M9 12v.01"></path>
+                    <path d="M9 15v.01"></path>
+                    <path d="M9 18v.01"></path>
+                  </svg>
+                </div>
+                <span class="badge-green-soft">Espera: 1 a 2 dias</span>
+              </div>
+              <h3 class="service-title">Secretaria Acadêmica</h3>
+              <p class="service-subtitle">Serviços mais solicitados:</p>
+              <ul class="service-list">
+                <li>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38B2AC" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Histórico Escolar e Declarações
+                </li>
+                <li>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38B2AC" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Passe Escolar EMTU / SPTrans
+                </li>
+                <li>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38B2AC" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Retirada de Diplomas
+                </li>
+              </ul>
+              <button type="button" class="btn-primary-red btn-block" onclick="startBookingWithSector('secretaria')">
+                Agendar agora
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            </div>
+
+            <div class="card service-card">
+              <div class="service-card-top">
+                <div class="service-icon-box">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B20000" stroke-width="1.8">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                </div>
+                <span class="badge-green-soft">Espera: até 15 minutos</span>
+              </div>
+              <h3 class="service-title">Orientação Pedagógica</h3>
+              <p class="service-subtitle">Serviços mais solicitados:</p>
+              <ul class="service-list">
+                <li>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38B2AC" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Acompanhamento e orientação
+                </li>
+                <li>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38B2AC" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Adaptação curricular
+                </li>
+                <li>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38B2AC" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Mediação docente e convivência
+                </li>
+              </ul>
+              <button type="button" class="btn-primary-red btn-block" onclick="startBookingWithSector('orientacao')">
+                Agendar agora
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            </div>
+
+            <div class="card before-card">
+              <h4 class="before-title">Antes do atendimento</h4>
+              <div class="before-item">
+                <div class="before-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#004C6D" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                </div>
+                <div>
+                  <strong>Chegue com antecedência</strong>
+                  <p>Apresente-se 10 minutos antes na portaria principal.</p>
+                </div>
+              </div>
+              <div class="before-item">
+                <div class="before-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#004C6D" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                </div>
+                <div>
+                  <strong>Leve seus documentos</strong>
+                  <p>Confira os documentos exigidos no comprovante.</p>
+                </div>
+              </div>
+              <div class="before-item">
+                <div class="before-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#004C6D" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                </div>
+                <div>
+                  <strong>Localização</strong>
+                  <p>Rua João Batista Soares, 440 · Jardim Belval.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card history-recent-box">
+            <div class="history-recent-header">
+              <h3 class="history-recent-title">Histórico recente</h3>
+              <a href="#" class="link-red" onclick="navigateTo('meus-atendimentos', 'historico'); return false;">Ver histórico completo</a>
+            </div>
+            <div class="history-list" id="dashboard-history-list">
+              <!-- Preenchido dinamicamente pelo JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PÁGINA: NOVO AGENDAMENTO (ETAPA 1) -->
+      <div id="view-novo-agendamento" class="page-view">
+        <div class="container">
+          <div class="page-top-meta">
+            <span class="pill-red-dark">ATENDIMENTO PRESENCIAL</span>
+            <span class="estimated-time">Tempo estimado: menos de 3 minutos</span>
+          </div>
+          <h1 class="page-title-serif">Agendamento de Atendimento</h1>
+          <div class="title-underline-red"></div>
+
+          <div class="booking-step1-grid">
+            <div class="booking-steps-col">
+              <div class="card step-card">
+                <h3 class="step-card-title"><span class="step-num">1.</span> Escolha o setor responsável</h3>
+                <div class="radio-card-list" id="sector-options">
+                  <label class="radio-option-card selected" data-sector="secretaria">
+                    <input type="radio" name="setor" value="Secretaria Acadêmica" checked />
+                    <span class="custom-radio"></span>
+                    <div class="radio-option-text">
+                      <strong>Secretaria Acadêmica</strong>
+                      <span>Históricos, matrículas, documentos e declarações.</span>
+                    </div>
+                  </label>
+
+                  <label class="radio-option-card" data-sector="orientacao">
+                    <input type="radio" name="setor" value="Orientação Educacional e Pedagógica" />
+                    <span class="custom-radio"></span>
+                    <div class="radio-option-text">
+                      <strong>Orientação Educacional e Pedagógica</strong>
+                      <span>Acompanhamento estudantil, adaptação curricular e orientação.</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div class="card step-card">
+                <h3 class="step-card-title"><span class="step-num">2.</span> Motivo do atendimento</h3>
+                <div class="radio-card-list" id="reason-options"></div>
+              </div>
+
+              <div class="card step-card">
+                <h3 class="step-card-title"><span class="step-num">3.</span> Observações e anexos (opcional)</h3>
+                <textarea id="booking-notes" class="notes-textarea" placeholder="Descreva brevemente sua necessidade..."></textarea>
+                <label class="file-upload-box">
+                  <input type="file" id="booking-file" class="hidden" />
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005A82" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                  </svg>
+                  <span id="file-upload-label">Clique para selecionar um arquivo</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="booking-summary-col">
+              <div class="card protocol-summary-card">
+                <span class="eyebrow-red">PROTOCOLO PRÉVIO</span>
+                <div class="protocol-number" id="preview-protocol-code">#EAF-2026-8912</div>
+                <hr class="summary-sep" />
+
+                <div class="summary-detail-item">
+                  <div class="summary-icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#004C6D" stroke-width="2">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                  </div>
+                  <div>
+                    <strong id="summary-user-name">Gabriel Oliveira</strong>
+                    <span id="summary-user-ra">Matrícula 202410182</span>
+                  </div>
+                </div>
+
+                <div class="summary-detail-item">
+                  <div class="summary-icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#004C6D" stroke-width="2">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="9" cy="7" r="4"></circle>
+                    </svg>
+                  </div>
+                  <div>
+                    <strong>Setor selecionado</strong>
+                    <span id="summary-selected-sector">Secretaria Acadêmica</span>
+                  </div>
+                </div>
+
+                <div class="summary-detail-item">
+                  <div class="summary-icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#004C6D" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                  </div>
+                  <div>
+                    <strong>Atendimento médio</strong>
+                    <span>Aproximadamente 20 minutos</span>
+                  </div>
+                </div>
+
+                <hr class="summary-sep" />
+
+                <button type="button" class="btn-primary-red btn-block" onclick="goToDateTimeStep()">
+                  Avançar para data e horário
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PÁGINA: ESCOLHA DATA E HORÁRIO (ETAPA 2) -->
+      <div id="view-data-horario" class="page-view">
+        <div class="container">
+          <h1 class="page-title-serif">Escolha a data e o horário</h1>
+          <div class="title-underline-red"></div>
+          <hr class="page-header-line" />
+
+          <div class="datetime-grid">
+            <div class="card calendar-card">
+              <div class="calendar-header">
+                <h3 id="calendar-month-title">Setembro 2026</h3>
+                <button type="button" class="cal-nav-btn" aria-label="Mês anterior">&lsaquo;</button>
+              </div>
+
+              <div class="calendar-weekdays">
+                <span>DOM.</span>
+                <span>SEG.</span>
+                <span>TER.</span>
+                <span>QUA.</span>
+                <span>QUI.</span>
+                <span>SEX.</span>
+                <span>SÁB.</span>
+              </div>
+
+              <div class="calendar-days" id="calendar-days-grid"></div>
+            </div>
+
+            <div class="card timeslots-card">
+              <h3 class="timeslots-date-title" id="selected-date-heading">Quinta-Feira, 24 de Setembro</h3>
+
+              <div class="timeslots-grid" id="timeslots-grid"></div>
+
+              <div class="confirm-details-box">
+                <div class="confirm-detail-row">
+                  <span class="teal-square-icon">
+                    <span class="teal-dot"></span>
+                  </span>
+                  <div>
+                    <strong id="confirm-sector-name">Secretaria Acadêmica</strong>
+                    <span id="confirm-reason-name">Emissão de Histórico ou Declaração de Matrícula</span>
+                  </div>
+                </div>
+
+                <div class="confirm-detail-row">
+                  <span class="teal-square-icon">
+                    <span class="teal-dot"></span>
+                  </span>
+                  <div>
+                    <strong id="confirm-date-str">24/09/2026</strong>
+                    <span id="confirm-time-str">Horário das 09:00h · duração de 20 minutos</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="confirm-actions">
+                <button type="button" class="btn-back-link" onclick="navigateTo('novo-agendamento')">Voltar</button>
+                <button type="button" class="btn-primary-red" onclick="confirmNewAppointment()">Confirmar agendamento</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PÁGINA: MEUS ATENDIMENTOS & COMPROVANTE DIGITAL -->
+      <div id="view-meus-atendimentos" class="page-view">
+        <div class="container">
+          <div class="appointments-top-bar">
+            <div>
+              <h1 class="page-title-serif">Meus Atendimentos & Comprovante Digital</h1>
+              <div class="title-underline-red"></div>
+            </div>
+            <button type="button" class="btn-primary-red" onclick="navigateTo('novo-agendamento')">
+              + Novo Agendamento
+            </button>
+          </div>
+          <hr class="page-header-line" />
+
+          <!-- Banner de Confirmação Dinâmico -->
+          <div id="appointments-toast" class="appointments-toast hidden"></div>
+
+          <!-- Abas de Filtro -->
+          <div class="appointments-tabs">
+            <button type="button" class="app-tab-btn active" data-tab="ativos" onclick="switchAppointmentsTab('ativos')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              Ativos <span class="tab-count" id="count-ativos">1</span>
+            </button>
+
+            <button type="button" class="app-tab-btn" data-tab="historico" onclick="switchAppointmentsTab('historico')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              Histórico <span class="tab-count" id="count-historico">2</span>
+            </button>
+
+            <button type="button" class="app-tab-btn" data-tab="cancelados" onclick="switchAppointmentsTab('cancelados')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+              Cancelados <span class="tab-count" id="count-cancelados">0</span>
+            </button>
+          </div>
+
+          <!-- Container da Aba Ativos -->
+          <div id="tab-content-ativos" class="card appointments-panel">
+            <div class="appointments-panel-header">
+              <h3 class="panel-heading-serif">Próximos atendimentos</h3>
+              <span class="panel-count-label" id="ativos-label">1 atendimento(s)</span>
+            </div>
+            <div id="ativos-list" class="appointments-items-list"></div>
+          </div>
+
+          <!-- Container da Aba Histórico -->
+          <div id="tab-content-historico" class="card appointments-panel hidden">
+            <div class="appointments-panel-header">
+              <h3 class="panel-heading-serif">Atendimentos concluídos</h3>
+              <span class="panel-count-label" id="historico-label">2 atendimento(s)</span>
+            </div>
+            <div id="historico-list" class="appointments-items-list"></div>
+          </div>
+
+          <!-- Container da Aba Cancelados -->
+          <div id="tab-content-cancelados" class="card appointments-panel hidden">
+            <div class="appointments-panel-header">
+              <h3 class="panel-heading-serif">Atendimentos cancelados</h3>
+              <span class="panel-count-label" id="cancelados-label">0 atendimento(s)</span>
+            </div>
+            <div id="cancelados-list" class="appointments-items-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PÁGINA: INFORMAÇÕES E HORÁRIOS -->
+      <div id="view-informacoes" class="page-view">
+        <div class="container">
+          <span class="pill-cyan-soft">ATENDIMENTO PRESENCIAL</span>
+          <h1 class="page-title-serif">Informações e horários</h1>
+          <div class="title-underline-red"></div>
+          <hr class="page-header-line" />
+
+          <div class="two-col-info-grid">
+            <div class="accordion-stack">
+              <div class="card accordion-item open">
+                <button type="button" class="accordion-header" onclick="toggleAccordion(this)">
+                  <span>Secretaria Acadêmica</span>
+                  <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                </button>
+                <div class="accordion-body">
+                  <p>Atendimento de segunda a sexta-feira, das 8h às 20h. Recomenda-se chegar com 10 minutos de antecedência e apresentar documento de identificação.</p>
+                </div>
+              </div>
+
+              <div class="card accordion-item">
+                <button type="button" class="accordion-header" onclick="toggleAccordion(this)">
+                  <span>Orientação Educacional e Pedagógica</span>
+                  <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="accordion-body">
+                  <p>Atendimento presencial e mediado de segunda a sexta-feira, das 09h às 19h, mediante agendamento prévio pelo portal institucional.</p>
+                </div>
+              </div>
+
+              <div class="card accordion-item">
+                <button type="button" class="accordion-header" onclick="toggleAccordion(this)">
+                  <span>Biblioteca e Diretoria de Serviços</span>
+                  <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="accordion-body">
+                  <p>Funcionamento de segunda a sexta-feira, das 08h às 21h, e aos sábados das 09h às 14h para consulta local, empréstimos e suporte administrativo.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="help-dark-card">
+              <h3>Precisa de ajuda?</h3>
+              <p>Nossa equipe pode orientar você sobre documentos, horários e serviços.</p>
+              <div class="help-contacts">
+                <strong>(11) 4163-4040</strong>
+                <strong>e216dir@cps.sp.gov.br</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PÁGINA: AJUDA E PERGUNTAS FREQUENTES -->
+      <div id="view-ajuda" class="page-view">
+        <div class="container">
+          <span class="pill-cyan-soft">SUPORTE</span>
+          <h1 class="page-title-serif">Ajuda e perguntas frequentes</h1>
+          <div class="title-underline-red"></div>
+          <hr class="page-header-line" />
+
+          <div class="two-col-info-grid">
+            <div class="accordion-stack">
+              <div class="card accordion-item open">
+                <button type="button" class="accordion-header" onclick="toggleAccordion(this)">
+                  <span>Como faço um novo agendamento?</span>
+                  <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                </button>
+                <div class="accordion-body">
+                  <p>Acesse Novo Agendamento, escolha o setor e o motivo da visita. Depois, selecione a data e o horário disponíveis e confirme seus dados.</p>
+                </div>
+              </div>
+
+              <div class="card accordion-item">
+                <button type="button" class="accordion-header" onclick="toggleAccordion(this)">
+                  <span>Quais documentos devo apresentar?</span>
+                  <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="accordion-body">
+                  <p>Apresente documento oficial com foto (RG ou CNH), número de matrícula (RA) e o comprovante digital gerado após a confirmação do agendamento.</p>
+                </div>
+              </div>
+
+              <div class="card accordion-item">
+                <button type="button" class="accordion-header" onclick="toggleAccordion(this)">
+                  <span>Como remarcar ou cancelar?</span>
+                  <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="accordion-body">
+                  <p>Acesse a aba Meus Atendimentos, abra o resumo do agendamento ativo e escolha a opção de reagendamento ou cancelamento com pelo menos 2 horas de antecedência.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="help-dark-card">
+              <h3>Precisa de ajuda?</h3>
+              <p>Nossa equipe pode orientar você sobre documentos, horários e serviços.</p>
+              <div class="help-contacts">
+                <strong>(11) 4163-4040</strong>
+                <strong>e216dir@cps.sp.gov.br</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ==================== RODAPÉ INSTITUCIONAL ==================== -->
+    <footer class="main-footer">
+      <div class="container footer-grid">
+        <div class="footer-col">
+          <h4>ETEC Antonio Furlan</h4>
+          <p>Rua João Batista Soares, 440</p>
+          <p>Jardim Belval · Barueri · SP</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Atendimento Acadêmico</h4>
+          <p>Segunda a sexta: 08h às 20h</p>
+          <p>Sábados: 09h às 17h</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Links oficiais</h4>
+          <p><a href="https://www.cps.sp.gov.br" target="_blank" rel="noopener">Centro Paula Souza</a></p>
+          <p><a href="https://www.saopaulo.sp.gov.br" target="_blank" rel="noopener">Governo do Estado</a></p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Canais e Ouvidoria</h4>
+          <p>Dúvidas, reclamações, elogios ou solicitações.</p>
+          <a href="#" class="btn-ouvidoria" onclick="alert('Redirecionando para o Portal da Ouvidoria do Centro Paula Souza...'); return false;">Acessar Ouvidoria CPS</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2024 ETEC Antonio Furlan · Centro Estadual de Educação Tecnológica Paula Souza</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL COMPROVANTE DIGITAL DETALHADO -->
+  <div id="receipt-modal" class="modal-backdrop hidden">
+    <div class="modal-card modal-receipt-card">
+      <div class="modal-top-stripe"></div>
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow-red" style="margin-bottom:2px;">DOCUMENTO INSTITUCIONAL</span>
+          <h3>Comprovante Digital de Atendimento</h3>
+        </div>
+        <button type="button" class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body-content"></div>
+      <div class="modal-footer" id="modal-footer-actions"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

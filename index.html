@@ -385,14 +385,13 @@
             </div>
           </div>
 
+          <!-- Borda azul removida (card padrão sem borda colorida) -->
           <div class="card history-recent-box">
             <div class="history-recent-header">
               <h3 class="history-recent-title">Histórico recente</h3>
               <a href="#" class="link-red" onclick="navigateTo('meus-atendimentos', 'historico'); return false;">Ver histórico completo</a>
             </div>
-            <div class="history-list" id="dashboard-history-list">
-              <!-- Preenchido dinamicamente pelo JS -->
-            </div>
+            <div class="history-list" id="dashboard-history-list"></div>
           </div>
         </div>
       </div>
@@ -585,10 +584,8 @@
           </div>
           <hr class="page-header-line" />
 
-          <!-- Banner de Confirmação Dinâmico -->
           <div id="appointments-toast" class="appointments-toast hidden"></div>
 
-          <!-- Abas de Filtro -->
           <div class="appointments-tabs">
             <button type="button" class="app-tab-btn active" data-tab="ativos" onclick="switchAppointmentsTab('ativos')">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -617,7 +614,6 @@
             </button>
           </div>
 
-          <!-- Container da Aba Ativos -->
           <div id="tab-content-ativos" class="card appointments-panel">
             <div class="appointments-panel-header">
               <h3 class="panel-heading-serif">Próximos atendimentos</h3>
@@ -626,7 +622,6 @@
             <div id="ativos-list" class="appointments-items-list"></div>
           </div>
 
-          <!-- Container da Aba Histórico -->
           <div id="tab-content-historico" class="card appointments-panel hidden">
             <div class="appointments-panel-header">
               <h3 class="panel-heading-serif">Atendimentos concluídos</h3>
@@ -635,7 +630,6 @@
             <div id="historico-list" class="appointments-items-list"></div>
           </div>
 
-          <!-- Container da Aba Cancelados -->
           <div id="tab-content-cancelados" class="card appointments-panel hidden">
             <div class="appointments-panel-header">
               <h3 class="panel-heading-serif">Atendimentos cancelados</h3>

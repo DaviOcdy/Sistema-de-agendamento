@@ -407,7 +407,7 @@ function goToDateTimeStep() {
 // ==================== PASSO 2: CALENDÁRIO SETEMBRO 2026 ====================
 function renderCalendar() {
   const grid = document.getElementById('calendar-days-grid');
-  const startOffset = 2;
+  const startOffset = 2; // Setembro de 2026 começa na terça-feira (0=Dom, 1=Seg, 2=Ter)
   const totalDays = 30;
   let html = '';
 
@@ -422,6 +422,7 @@ function renderCalendar() {
 
   grid.innerHTML = html;
 
+  // Event listener funcional para cada dia do calendário
   grid.querySelectorAll('.cal-day:not(.empty)').forEach(btn => {
     btn.addEventListener('click', () => {
       state.selectedDay = parseInt(btn.dataset.day, 10);
@@ -513,7 +514,6 @@ function renderAppointmentsLists() {
   const historicoList = document.getElementById('historico-list');
   const canceladosList = document.getElementById('cancelados-list');
 
-  // Atualiza contadores nas abas e cabeçalhos
   document.getElementById('count-ativos').textContent = state.activeAppointments.length;
   document.getElementById('count-historico').textContent = state.historyAppointments.length;
   document.getElementById('count-cancelados').textContent = state.canceledAppointments.length;
@@ -522,13 +522,11 @@ function renderAppointmentsLists() {
   document.getElementById('historico-label').textContent = `${state.historyAppointments.length} atendimento(s)`;
   document.getElementById('cancelados-label').textContent = `${state.canceledAppointments.length} atendimento(s)`;
 
-  // Bolinha de notificação no sino
   const notifDot = document.getElementById('header-notif-dot');
   if (notifDot) {
     notifDot.classList.toggle('hidden', state.activeAppointments.length === 0);
   }
 
-  // 1. Renderiza Ativos
   if (state.activeAppointments.length === 0) {
     ativosList.innerHTML = `
       <div class="empty-state-box">
@@ -560,7 +558,6 @@ function renderAppointmentsLists() {
     `).join('');
   }
 
-  // 2. Renderiza Histórico
   if (state.historyAppointments.length === 0) {
     historicoList.innerHTML = `
       <div class="empty-state-box">
@@ -592,7 +589,6 @@ function renderAppointmentsLists() {
     `).join('');
   }
 
-  // 3. Renderiza Cancelados
   if (state.canceledAppointments.length === 0) {
     canceladosList.innerHTML = `
       <div class="empty-state-box">
@@ -642,7 +638,6 @@ function cancelAppointmentById(id) {
 }
 
 function syncDashboardSummary() {
-  // Atualiza card "Agendamento mais próximo" na tela Início
   const nextCard = document.getElementById('dashboard-next-card');
   if (state.activeAppointments.length > 0) {
     const next = state.activeAppointments[0];
@@ -656,7 +651,6 @@ function syncDashboardSummary() {
     document.getElementById('dashboard-next-time-text').textContent = '--:--';
   }
 
-  // Atualiza "Histórico recente" na tela Início
   const dashHistList = document.getElementById('dashboard-history-list');
   if (dashHistList) {
     const recentItems = state.historyAppointments.slice(0, 2);

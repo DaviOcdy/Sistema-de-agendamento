@@ -798,8 +798,9 @@ body {
 
 .history-recent-box {
   padding: 24px 28px;
-  border: 2px solid #2196F3;
-  border-radius: 4px;
+  /* Borda azul removida e substituída pela borda padrão light */
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
 }
 
 .history-recent-header {
